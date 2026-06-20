@@ -1,0 +1,16 @@
+{
+    "name": "student/lab05",
+    "description": "Mini Bookstore Order DB App - PHP Lab05",
+    "type": "project",
+    "require": {
+        "php": ">=8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+}
