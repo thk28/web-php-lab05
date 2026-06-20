@@ -1,0 +1,31 @@
+<?php ob_start(); ?>
+<h1>+ Create Customer</h1>
+<form method="post" action="/customers/store" class="card form-card">
+    <label>Name</label>
+    <input type="text" name="name" value="<?= e($old['name'] ?? '') ?>">
+    <?php if (!empty($errors['name'])): ?><p class="error"><?= e($errors['name']) ?></p><?php endif; ?>
+
+    <label>Email</label>
+    <input type="email" name="email" value="<?= e($old['email'] ?? '') ?>">
+    <?php if (!empty($errors['email'])): ?><p class="error"><?= e($errors['email']) ?></p><?php endif; ?>
+
+    <label>Phone</label>
+    <input type="text" name="phone" value="<?= e($old['phone'] ?? '') ?>">
+
+    <label>Status</label>
+    <select name="status">
+        <?php foreach (['new','contacted','qualified','lost'] as $status): ?>
+        <option value="<?= e($status) ?>" <?= ($old['status'] ?? 'new') === $status ? 'selected' : '' ?>>
+            <?= e($status) ?>
+        </option>
+        <?php endforeach; ?>
+    </select>
+
+    <button class="btn primary" type="submit">Save Customer</button>
+    <a class="btn" href="/customers">Back</a>
+</form>
+
+<?php
+$content = ob_get_clean();
+$title = 'Create Customer';
+require __DIR__ . '/../layout.php';
